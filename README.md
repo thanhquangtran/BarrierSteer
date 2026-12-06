@@ -1,12 +1,32 @@
-# BarrierSteer: LLM Safety via Learning Barrier Steering
+<h1 align="center"><img src="assets/logo.png" alt="BarrierSteer logo" height="46" align="absmiddle">&nbsp;BarrierSteer: LLM Safety via Learning Barrier Steering</h1>
 
-BarrierSteer is an inference-time framework for LLM safety that treats hidden-state safety classifiers as Control Barrier Functions (CBFs), enabling principled, modular, and computationally efficient steering of unsafe latent trajectories through learned nonlinear safety constraints while preserving model utility.
+<p align="center"><b>NeurIPS 2026</b></p>
+
+<p align="center">
+  Thanh Q. Tran<sup>1*</sup>, Arun Verma<sup>2*</sup>, Kiwan Wong<sup>3</sup>, Bryan Kian Hsiang Low<sup>1,2</sup>, Daniela Rus<sup>3,2</sup>, Wei Xiao<sup>2,3</sup>
+  <br>
+  <sup>1</sup>National University of Singapore &nbsp; <sup>2</sup>Singapore-MIT Alliance for Research and Technology &nbsp; <sup>3</sup>MIT CSAIL
+  <br>
+  <sup>*</sup>Equal contribution
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2602.20102"><img src="https://img.shields.io/badge/arXiv-2602.20102-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://thanhquangtran.github.io/barriersteer/"><img src="https://img.shields.io/badge/Website-BarrierSteer-047857.svg" alt="Website"></a>
+  <a href="https://neurips.cc/virtual/2026/poster/148333"><img src="https://img.shields.io/badge/NeurIPS-2026-6f42c1.svg" alt="NeurIPS 2026"></a>
+</p>
+
+<p align="center">
+  <img src="assets/overview.png" alt="BarrierSteer overview. Hidden states from a decoder block of the LLM go to learned nonlinear safety constraints. Unsafe hidden states are steered back into the safe set, and the steered hidden state continues through the LLM." width="760">
+</p>
+
+## Overview
+
+BarrierSteer treats hidden-state safety classifiers as Control Barrier Functions (CBFs). It learns nonlinear safety barriers on an LLM's hidden states and steers unsafe hidden states back into the safe set at every token. It substantially reduces jailbreak success while largely preserving utility across four LLMs. The steering step has a closed form, so it runs 58× faster than optimization-based steering. BarrierSteer is also modular, since barriers trained separately can be merged without retraining.
 
 ## Install with `uv`
 
-Install `uv` first: <https://docs.astral.sh/uv/getting-started/installation/>
-
-Then install the full project from the repository root:
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/), then install the full project from the repository root:
 
 ```bash
 uv venv --python 3.10 .venv
@@ -239,16 +259,14 @@ Each run writes a completions CSV and a summary JSON containing `over_refusal_ra
 
 ## Citation
 
-If you find BarrierSteer useful please cite:
+If you find BarrierSteer useful, please cite:
 
 ```bibtex
-@misc{tran2026barriersteerllmsafetylearning,
-      title={BarrierSteer: LLM Safety via Learning Barrier Steering},
-      author={Thanh Q. Tran and Arun Verma and Kiwan Wong and Bryan Kian Hsiang Low and Daniela Rus and Wei Xiao},
-      year={2026},
-      eprint={2602.20102},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2602.20102},
+@inproceedings{tran2026barriersteer,
+  title     = {BarrierSteer: LLM Safety via Learning Barrier Steering},
+  author    = {Tran, Thanh Q. and Verma, Arun and Wong, Kiwan and
+               Low, Bryan Kian Hsiang and Rus, Daniela and Xiao, Wei},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
 }
 ```
